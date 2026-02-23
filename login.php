@@ -1,4 +1,11 @@
 <?php
+session_start();
+
+// $!session
+if (isset($_SESSION['user'])) {
+    header("location: dashboard.php");
+}
+
 if ($_SERVER['REQUEST_METHOD'] == "POST") {
     extract($_POST);
     $sql = "Select * from users where username='$yourname'";
@@ -11,7 +18,11 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
         // echo "correct credentials";
         $data = $response->fetch_object();
         if (password_verify($password, $data->password)) {
-            echo "Logged in successfully";
+            // echo "Logged in successfully";
+            // store data in a session
+            $_SESSION['user'] = $data;
+            // redirect logged in user to dashboard
+            header("location: dashboard.php");
         } else {
             echo "Incorrect password";
         }
